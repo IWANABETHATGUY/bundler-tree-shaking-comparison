@@ -11,6 +11,7 @@
 	"scripts": {
 		"build": "pnpm run -r build",
 		"format": "prettier --write *.md",
+		"format:check": "prettier --check *.md",
 		"status": "node scripts/update-readme.mjs --build",
 		"status:check": "node scripts/update-readme.mjs --check",
 		"comparison": "node scripts/generate-comparison-table.mjs",
