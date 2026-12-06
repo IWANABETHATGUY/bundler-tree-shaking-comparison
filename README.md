@@ -5,9 +5,34 @@
 > We consider the result successful if the target declaration/function is eliminated after being passed into the minifier.
 
 > [!Note]
-> The status tables below are generated automatically by `scripts/update-readme.mjs`
+> The comparison table and per-case status tables below are generated automatically by
+> `scripts/generate-comparison-table.mjs` and `scripts/update-readme.mjs`
 > (run daily via GitHub Actions). Edit the prose freely, but leave the
-> `<!-- status:<id>:start/end -->` markers in place — their contents are overwritten.
+> `<!-- comparison:start/end -->` and `<!-- status:<id>:start/end -->` markers in place —
+> their contents are overwritten.
+
+## Comparison
+
+<!-- comparison:start -->
+
+| Case                                                                      |  esbuild   |   webpack   |   parcel    |  rolldown   |
+| ------------------------------------------------------------------------- | :--------: | :---------: | :---------: | :---------: |
+| [basic](#basic)                                                           |     ✅     |     ✅      |     ✅      |     ✅      |
+| [basic with inner module ref](#basic-with-inner-module-ref)               |     ✅     |     ✅      |     ✅      |     ✅      |
+| [barrel exports optimization](#barrel-exports-optimization)               |     ✅     |     ✅      |     ✅      |     ✅      |
+| [Nested barrel exports optimization](#nested-barrel-exports-optimization) |     ❌     |     ✅      |     ❌      |     ✅      |
+| [promise then namespace](#promise-then-namespace)                         |     ❌     |     ✅      |     ✅      |     ✅      |
+| [promise then destruct](#promise-then-destruct)                           |     ❌     |     ✅      |     ✅      |     ✅      |
+| [await dynamic import namespace](#await-dynamic-import-namespace)         |     ❌     |     ✅      |     ✅      |     ✅      |
+| [await dynamic import destruct](#await-dynamic-import-destruct)           |     ❌     |     ✅      |     ✅      |     ✅      |
+| [Interop esm <- commonjs](#interop-esm---commonjs)                        |     ❌     |     ✅      |     ✅      |     ✅      |
+| [commonjs <- commonjs](#commonjs---commonjs)                              |     ❌     |     ✅      |     ✅      |     ❌      |
+| [Interop commonjs <- esm](#interop-commonjs---esm)                        |     ❌     |     ✅      |     ✅      |     ❌      |
+| [Side effects](#side-effects)                                             |     ✅     |     ✅      |     ✅      |     ✅      |
+| [Side effects pure annotation](#side-effects-pure-annotation)             |     ✅     |     ✅      |     ✅      |     ✅      |
+| **Total**                                                                 | **5 / 13** | **13 / 13** | **12 / 13** | **11 / 13** |
+
+<!-- comparison:end -->
 
 ## basic
 
