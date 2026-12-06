@@ -505,3 +505,4 @@ function test() {
 | rolldown | success |
 
 <!-- status:side-effects-pure-annotation:end -->
+   
