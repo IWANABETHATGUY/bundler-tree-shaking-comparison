@@ -40,11 +40,14 @@ jobs:
       - name: Build all bundler outputs
         run: pnpm run -r build
 
-      - name: Regenerate status tables
+      - name: Regenerate status and comparison tables
         run: node scripts/update-readme.mjs
 
       - name: Format
         run: pnpm run format
+
+      - name: Verify comparison table
+        run: pnpm run comparison:check
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
