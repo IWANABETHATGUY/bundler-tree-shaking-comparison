@@ -19,11 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: main
-          persist-credentials: true # required by git-auto-commit-action
+          persist-credentials: true # required to push the update PR branch
 
       # version is read from package.json "packageManager"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -52,12 +54,49 @@ jobs:
       - name: Verify comparison table
         run: pnpm run comparison:check
 
-      - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5.2.0
-        with:
-          commit_message: "chore: update tree-shaking status [skip ci]"
-          # Also commit the lockfile so the repo records which rolldown version
-          # produced the current status.
-          file_pattern: README.md pnpm-lock.yaml
-          branch: main
-          commit_user_name: github-actions[bot]
-          commit_user_email: github-actions[bot]@users.noreply.github.com
+      - name: Open or update checked PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: chore/update-tree-shaking-status
+        run: |
+          set -euo pipefail
+
+          # Commit the lockfile alongside README.md so the repo records which
+          # rolldown version produced the current status.
+          if git diff --quiet -- README.md pnpm-lock.yaml; then
+            echo "No status or lockfile changes to publish."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add README.md pnpm-lock.yaml
+          git commit -m "chore: update tree-shaking status"
+          git push --force origin "$BRANCH"
+
+          PR_URL="$(gh pr list --head "$BRANCH" --base main --state open --json url --jq '.[0].url // ""')"
+          if [ -z "$PR_URL" ]; then
+            PR_URL="$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: update tree-shaking status" \
+              --body "Automated update of README tree-shaking status tables and \`pnpm-lock.yaml\`.")"
+          fi
+
+          # Enable native auto-merge while required checks are pending, then
+          # dispatch CI and Security Analysis because GITHUB_TOKEN pushes do
+          # not trigger pull_request workflows.
+          AUTO_MERGE="$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')"
+          if [ "$AUTO_MERGE" != "true" ]; then
+            gh pr merge "$PR_URL" \
+              --auto \
+              --squash \
+              --subject "chore: update tree-shaking status [skip ci]" \
+              --body ""
+          fi
+
+          gh workflow run ci.yml --ref "$BRANCH"
+          gh workflow run security.yml --ref "$BRANCH"
