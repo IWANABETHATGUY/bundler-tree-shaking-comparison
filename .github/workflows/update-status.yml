@@ -18,12 +18,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: main
-          persist-credentials: true # required by git-auto-commit-action
+          persist-credentials: false
 
       # version is read from package.json "packageManager"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -52,12 +52,65 @@ jobs:
       - name: Verify comparison table
         run: pnpm run comparison:check
 
-      - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5.2.0
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet -- README.md pnpm-lock.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No status or lockfile changes to publish."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate GitHub App token
+        if: steps.changes.outputs.changed == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          commit_message: "chore: update tree-shaking status [skip ci]"
-          # Also commit the lockfile so the repo records which rolldown version
-          # produced the current status.
-          file_pattern: README.md pnpm-lock.yaml
-          branch: main
-          commit_user_name: github-actions[bot]
-          commit_user_email: github-actions[bot]@users.noreply.github.com
+          client-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update checked PR
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          BRANCH: chore/update-tree-shaking-status
+        run: |
+          set -euo pipefail
+
+          # Commit the lockfile alongside README.md so the repo records which
+          # rolldown version produced the current status.
+          APP_USER_ID="$(gh api "users/${APP_SLUG}%5Bbot%5D" --jq '.id')"
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${APP_USER_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add README.md pnpm-lock.yaml
+          git commit -m "chore: update tree-shaking status"
+
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push --force origin "$BRANCH"
+
+          PR_URL="$(gh pr list --head "$BRANCH" --base main --state open --json url --jq '.[0].url // ""')"
+          if [ -z "$PR_URL" ]; then
+            PR_URL="$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: update tree-shaking status" \
+              --body "Automated update of README tree-shaking status tables and \`pnpm-lock.yaml\`.")"
+          fi
+
+          # Enable native auto-merge so GitHub squash-merges once both
+          # pull_request checks (`check` and `Security Analysis`) pass.
+          AUTO_MERGE="$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')"
+          if [ "$AUTO_MERGE" != "true" ]; then
+            gh pr merge "$PR_URL" \
+              --auto \
+              --squash \
+              --subject "chore: update tree-shaking status [skip ci]" \
+              --body ""
+          fi
