@@ -52,7 +52,7 @@ jobs:
       - name: Verify comparison table
         run: pnpm run comparison:check
 
-      - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5.2.0
+      - uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0
         with:
           commit_message: "chore: update tree-shaking status [skip ci]"
           # Also commit the lockfile so the repo records which rolldown version
