@@ -1,5 +1,6 @@
 {
 	"devDependencies": {
+		"bun": "^1.4.5",
 		"esbuild": "^0.28.0",
 		"parcel": "^2.16.4",
 		"prettier": "^3.8.4",
