@@ -4,6 +4,7 @@
     "build:esbuild": "esbuild src/index.js --bundle --format=esm --tree-shaking --tree-shaking  --outfile=esbuild-dist/index.js",
     "build:parcel": "parcel build src/index.js --dist-dir parcel-dist --no-source-maps --no-cache --no-optimize",
     "build:rolldown": "rolldown --config ./rolldown.config.mjs",
+    "build:bun": "bun build src/index.js --format=esm --outfile=bun-dist/index.js",
     "build": "pnpm run /build:.*/"
   }
 }

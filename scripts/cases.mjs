@@ -16,6 +16,7 @@ export const BUNDLERS = [
   { key: "webpack", label: "webpack", distDir: "webpack-dist" },
   { key: "parcel", label: "parcel", distDir: "parcel-dist" },
   { key: "rolldown", label: "rolldown", distDir: "rolldown-dist" },
+  { key: "bun", label: "bun", distDir: "bun-dist" },
 ];
 
 // Order here is the order sections appear in README.md.

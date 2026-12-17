@@ -80,6 +80,7 @@ describe("renderComparisonTable & renderCaseTable", () => {
           webpack: "success",
           parcel: "success",
           rolldown: "success",
+          bun: "success",
         },
       },
       {
@@ -90,6 +91,7 @@ describe("renderComparisonTable & renderCaseTable", () => {
           webpack: "success",
           parcel: "success",
           rolldown: "failed",
+          bun: "failed",
         },
       },
     ];
@@ -98,11 +100,11 @@ describe("renderComparisonTable & renderCaseTable", () => {
     assert.equal(
       table,
       [
-        "| Case | esbuild | webpack | parcel | rolldown |",
-        "| --- | :---: | :---: | :---: | :---: |",
-        "| [basic](#basic) | ✅ | ✅ | ✅ | ✅ |",
-        "| [Interop commonjs <- esm](#interop-commonjs---esm) | ❌ | ✅ | ✅ | ❌ |",
-        "| **Total** | **1 / 2** | **2 / 2** | **2 / 2** | **1 / 2** |",
+        "| Case | esbuild | webpack | parcel | rolldown | bun |",
+        "| --- | :---: | :---: | :---: | :---: | :---: |",
+        "| [basic](#basic) | ✅ | ✅ | ✅ | ✅ | ✅ |",
+        "| [Interop commonjs <- esm](#interop-commonjs---esm) | ❌ | ✅ | ✅ | ❌ | ❌ |",
+        "| **Total** | **1 / 2** | **2 / 2** | **2 / 2** | **1 / 2** | **1 / 2** |",
       ].join("\n"),
     );
   });

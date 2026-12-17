@@ -15,22 +15,22 @@
 
 <!-- comparison:start -->
 
-| Case                                                                      |  esbuild   |   webpack   |   parcel    |  rolldown   |
-| ------------------------------------------------------------------------- | :--------: | :---------: | :---------: | :---------: |
-| [basic](#basic)                                                           |     ✅     |     ✅      |     ✅      |     ✅      |
-| [basic with inner module ref](#basic-with-inner-module-ref)               |     ✅     |     ✅      |     ✅      |     ✅      |
-| [barrel exports optimization](#barrel-exports-optimization)               |     ✅     |     ✅      |     ✅      |     ✅      |
-| [Nested barrel exports optimization](#nested-barrel-exports-optimization) |     ❌     |     ✅      |     ❌      |     ✅      |
-| [promise then namespace](#promise-then-namespace)                         |     ❌     |     ✅      |     ✅      |     ✅      |
-| [promise then destruct](#promise-then-destruct)                           |     ❌     |     ✅      |     ✅      |     ✅      |
-| [await dynamic import namespace](#await-dynamic-import-namespace)         |     ❌     |     ✅      |     ✅      |     ✅      |
-| [await dynamic import destruct](#await-dynamic-import-destruct)           |     ❌     |     ✅      |     ✅      |     ✅      |
-| [Interop esm <- commonjs](#interop-esm---commonjs)                        |     ❌     |     ✅      |     ✅      |     ✅      |
-| [commonjs <- commonjs](#commonjs---commonjs)                              |     ❌     |     ✅      |     ✅      |     ❌      |
-| [Interop commonjs <- esm](#interop-commonjs---esm)                        |     ❌     |     ✅      |     ✅      |     ❌      |
-| [Side effects](#side-effects)                                             |     ✅     |     ✅      |     ✅      |     ✅      |
-| [Side effects pure annotation](#side-effects-pure-annotation)             |     ✅     |     ✅      |     ✅      |     ✅      |
-| **Total**                                                                 | **5 / 13** | **13 / 13** | **12 / 13** | **11 / 13** |
+| Case                                                                      |  esbuild   |   webpack   |   parcel    |  rolldown   |     bun     |
+| ------------------------------------------------------------------------- | :--------: | :---------: | :---------: | :---------: | :---------: |
+| [basic](#basic)                                                           |     ✅     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [basic with inner module ref](#basic-with-inner-module-ref)               |     ✅     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [barrel exports optimization](#barrel-exports-optimization)               |     ✅     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [Nested barrel exports optimization](#nested-barrel-exports-optimization) |     ❌     |     ✅      |     ❌      |     ✅      |     ✅      |
+| [promise then namespace](#promise-then-namespace)                         |     ❌     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [promise then destruct](#promise-then-destruct)                           |     ❌     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [await dynamic import namespace](#await-dynamic-import-namespace)         |     ❌     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [await dynamic import destruct](#await-dynamic-import-destruct)           |     ❌     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [Interop esm <- commonjs](#interop-esm---commonjs)                        |     ❌     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [commonjs <- commonjs](#commonjs---commonjs)                              |     ❌     |     ✅      |     ✅      |     ❌      |     ❌      |
+| [Interop commonjs <- esm](#interop-commonjs---esm)                        |     ❌     |     ✅      |     ✅      |     ❌      |     ✅      |
+| [Side effects](#side-effects)                                             |     ✅     |     ✅      |     ✅      |     ✅      |     ✅      |
+| [Side effects pure annotation](#side-effects-pure-annotation)             |     ✅     |     ✅      |     ✅      |     ✅      |     ✅      |
+| **Total**                                                                 | **5 / 13** | **13 / 13** | **12 / 13** | **11 / 13** | **12 / 13** |
 
 <!-- comparison:end -->
 
@@ -60,6 +60,7 @@ export function b() {}
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:basic:end -->
 
@@ -98,6 +99,7 @@ export const b = 2;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:basic-with-inner-ref:end -->
 
@@ -131,6 +133,7 @@ export const bar = 100;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:barrel-exports-optimization:end -->
 
@@ -168,6 +171,7 @@ export const c = 100;
 | webpack  | success |
 | parcel   | failed  |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:barrel-exports-optimization-with-namespace-ref:end -->
 
@@ -206,6 +210,7 @@ export const c = 100;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:promise-then-namespace:end -->
 
@@ -244,6 +249,7 @@ export const c = 100;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:promise-then-destruct:end -->
 
@@ -280,6 +286,7 @@ export const c = 100;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:dynamic-import-await-namespace:end -->
 
@@ -316,6 +323,7 @@ export const c = 100;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:dynamic-import-await-destruct:end -->
 
@@ -349,6 +357,7 @@ exports.bar = b;
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:interop-esm-commonjs:end -->
 
@@ -382,6 +391,7 @@ exports.bar = b;
 | webpack  | success |
 | parcel   | success |
 | rolldown | failed  |
+| bun      | failed  |
 
 <!-- status:interop-commonjs-commonjs:end -->
 
@@ -413,6 +423,7 @@ export const b = 1000;
 | webpack  | success |
 | parcel   | success |
 | rolldown | failed  |
+| bun      | success |
 
 <!-- status:interop-commonjs-esm:end -->
 
@@ -459,6 +470,7 @@ function test() {}
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:side-effects:end -->
 
@@ -503,5 +515,6 @@ function test() {
 | webpack  | success |
 | parcel   | success |
 | rolldown | success |
+| bun      | success |
 
 <!-- status:side-effects-pure-annotation:end -->
