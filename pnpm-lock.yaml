@@ -28,10 +28,10 @@ importers:
         version: 5.51.4
       webpack:
         specifier: ^5.107.2
-        version: 5.114.4(esbuild@0.28.2)(webpack-cli@7.3.4)
+        version: 5.114.4(esbuild@0.28.2)(webpack-cli@8.0.0)
       webpack-cli:
-        specifier: ^7.0.3
-        version: 7.3.4(json5@2.2.3)(webpack@5.114.4)
+        specifier: ^8.0.0
+        version: 8.0.0(json5@2.2.3)(webpack@5.114.4)
 
   packages/barrel-exports-optimization: {}
 
@@ -1087,9 +1087,9 @@ packages:
     resolution: {integrity: sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==}
     engines: {node: '>=18'}
 
-  commander@14.0.3:
-    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
-    engines: {node: '>=20'}
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
 
   commander@2.20.3:
     resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
@@ -1160,10 +1160,6 @@ packages:
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
-
-  interpret@3.1.1:
-    resolution: {integrity: sha512-6xwYfHbajpoF0xLW+iwLkhwgvLoZDfjYfoFNu8ftMoXINzwuymNLd9u/KmwtdT2GbR+/Cz66otEGEVVUHX9QLQ==}
-    engines: {node: '>=10.13.0'}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -1392,10 +1388,6 @@ packages:
     resolution: {integrity: sha512-FPvF2XxTSikpJxcr+bHut2H4gJ17+18Uy20D5/F+SKzFap62R3cM5wH6b8WN3LyGSYeQilLEcJcR1fjBSI2S1A==}
     engines: {node: '>=0.10.0'}
 
-  rechoir@1.0.0:
-    resolution: {integrity: sha512-vyBa7bWz11iJRwzJR0nGLt6r45bymWfYXAgd1FmP08BNP/DHAVabgpGPyEXQmBtKvhgxi17SQz2szhvkberQsg==}
-    engines: {node: '>= 22.15.0'}
-
   regenerator-runtime@0.14.1:
     resolution: {integrity: sha512-dYnhHh0nJoMfnkZs6GmmhFknAGRrLznOu5nc9ML+EJxGvrx6H7teuevqVqCuPcPK//3eDrrjQhehXVx9cnkGdw==}
 
@@ -1482,18 +1474,18 @@ packages:
   weak-lru-cache@1.2.3:
     resolution: {integrity: sha512-pF0uTATIDYJFeEX4GDD5zjOe2jU9EJbBRcpcGPonUcao7eSp2hl6VA0b2Ims9jisMX33x6zgnozvaBCEsXNGPw==}
 
-  webpack-cli@7.3.4:
-    resolution: {integrity: sha512-YiCy3FxHtJVDLkEWNuwrmHH+vtGc+XDEpNcZc2jjvYhu6t6npj/tG73/o2dyYIODIbED3XabfIzsW49UzkJa2A==}
-    engines: {node: '>=20.9.0'}
+  webpack-cli@8.0.0:
+    resolution: {integrity: sha512-FJ8aCC68T4kij2joPPXeRHfIaFdaCiR0U4l/Cze7D+wmiL6xOHWHVHDJLlB7kVQtr4aiwvif1UILijbrHr84hQ==}
+    engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
       '@bomb.sh/tab': ~0.0.22
       js-yaml: ^4.0.0 || ^5.0.0
       json5: ^2.2.3
       toml: ^3.0.0 || ^4.0.0 || ^5.0.0
-      webpack: ^5.101.0
+      webpack: ^5.112.0
       webpack-bundle-analyzer: ^4.0.0 || ^5.0.0
-      webpack-dev-server: ^5.0.0 || ^6.0.0
+      webpack-dev-server: ^6.2.0
     peerDependenciesMeta:
       '@bomb.sh/tab':
         optional: true
@@ -2641,7 +2633,7 @@ snapshots:
 
   commander@12.1.0: {}
 
-  commander@14.0.3: {}
+  commander@15.1.0: {}
 
   commander@2.20.3: {}
 
@@ -2712,8 +2704,6 @@ snapshots:
   graceful-fs@4.2.12: {}
 
   has-flag@4.0.0: {}
-
-  interpret@3.1.1: {}
 
   is-extglob@2.1.1: {}
 
@@ -2812,7 +2802,7 @@ snapshots:
       jest-worker: 27.5.1
       schema-utils: 4.8.7(webpack@5.114.4)
       terser: 5.51.4
-      webpack: 5.114.4(esbuild@0.28.2)(webpack-cli@7.3.4)
+      webpack: 5.114.4(esbuild@0.28.2)(webpack-cli@8.0.0)
     optionalDependencies:
       esbuild: 0.28.2
 
@@ -2882,8 +2872,6 @@ snapshots:
 
   react-refresh@0.16.0: {}
 
-  rechoir@1.0.0: {}
-
   regenerator-runtime@0.14.1: {}
 
   require-from-string@2.0.2: {}
@@ -2919,7 +2907,7 @@ snapshots:
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.114.4(esbuild@0.28.2)(webpack-cli@7.3.4)
+      webpack: 5.114.4(esbuild@0.28.2)(webpack-cli@8.0.0)
 
   semver@7.8.6: {}
 
@@ -2971,14 +2959,12 @@ snapshots:
 
   weak-lru-cache@1.2.3: {}
 
-  webpack-cli@7.3.4(json5@2.2.3)(webpack@5.114.4):
+  webpack-cli@8.0.0(json5@2.2.3)(webpack@5.114.4):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
-      commander: 14.0.3
+      commander: 15.1.0
       envinfo: 7.21.0
-      interpret: 3.1.1
-      rechoir: 1.0.0
-      webpack: 5.114.4(esbuild@0.28.2)(webpack-cli@7.3.4)
+      webpack: 5.114.4(esbuild@0.28.2)(webpack-cli@8.0.0)
       webpack-merge: 6.0.1
     optionalDependencies:
       json5: 2.2.3
@@ -2991,7 +2977,7 @@ snapshots:
 
   webpack-sources@3.8.1: {}
 
-  webpack@5.114.4(esbuild@0.28.2)(webpack-cli@7.3.4):
+  webpack@5.114.4(esbuild@0.28.2)(webpack-cli@8.0.0):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -3010,7 +2996,7 @@ snapshots:
       watchpack: 2.8.1
       webpack-sources: 3.8.1
     optionalDependencies:
-      webpack-cli: 7.3.4(json5@2.2.3)(webpack@5.114.4)
+      webpack-cli: 8.0.0(json5@2.2.3)(webpack@5.114.4)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
