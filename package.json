@@ -7,7 +7,7 @@
 		"rolldown": "latest",
 		"terser": "^5.48.0",
 		"webpack": "^5.107.2",
-		"webpack-cli": "^7.0.3"
+		"webpack-cli": "^8.0.0"
 	},
 	"scripts": {
 		"build": "pnpm run -r build",
